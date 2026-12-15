@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasse Studio</title>
+<meta name="description" content="Tasse Studio: studio de social media. Com propósito e estratégia, fazemos a sua marca se posicionar e crescer através do digital.">
+<link rel="icon" href="assets/selo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: amiga que entende do assunto; clara, moderna, estratégica.
+IDEA: o selo da xícara recebe o visitante; azul e vinho conduzem, amarelo só pinga nos detalhes.
+PICTURE: selo grande num círculo branco sobre o azul névoa da abertura.
+COLOUR and TYPE: azul névoa/céu e vinho dominam, amarelo manteiga em detalhes; Gilroy ExtraBold/Light, Montserrat de apoio.
+LAYOUT: página única com cabeçalho branco, faixa de marcas em movimento, VIVA, soluções, processo, cases em vídeo, contato.
+*/
+@font-face{font-family:Gilroy;src:url(assets/Gilroy-Light.otf) format("opentype");font-weight:300;font-display:swap}
+@font-face{font-family:Komrile;src:url(assets/Komrile-Regular.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:Gilroy;src:url(assets/Gilroy-ExtraBold.otf) format("opentype");font-weight:800;font-display:swap}
+:root{color-scheme:light;--vinho:#490B1A;--bordo:#471619;--nevoa:#C3DBE7;--ceu:#B7D1EA;--gelo:#EEF5F9;--manteiga:#FFF0B5;--ink:#2a0a10;--r:26px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:300 17px/1.6 Gilroy,Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-weight:800;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1,h2{font-family:Montserrat,sans-serif;font-weight:500;letter-spacing:-.015em}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 1em;max-width:62ch}
+strong{font-weight:800}
+.band{padding:clamp(64px,9vw,120px) max(5vw,18px)}
+.wrap{max-width:1200px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:Montserrat,sans-serif;font-weight:600;font-size:14px;margin:0 0 16px}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:var(--manteiga);box-shadow:0 0 0 1px rgba(73,11,26,.12)}
+.lead{font-size:clamp(18px,1.6vw,21px)}
+.nota{font-size:14px;opacity:.7;font-style:italic}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 28px;border-radius:999px;font:800 16px Gilroy,Montserrat,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--vinho);color:#fff;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px -10px rgba(73,11,26,.55)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.etapa:focus-visible{outline:3px solid var(--ceu);outline-offset:3px}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.trilho,.video .play{animation:none!important}}
+
+header.topo{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);transition:box-shadow .3s}
+header.topo.sombra{box-shadow:0 6px 24px -12px rgba(73,11,26,.25)}
+.nav{position:relative;max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,18px)}
+.nav .logo img{height:40px;width:auto}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font:400 15px Montserrat,sans-serif;color:var(--vinho);position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:3px;border-radius:3px;background:var(--manteiga);transition:right .3s}
+.nav ul a:hover::after{right:0}
+.menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--gelo);color:var(--vinho);cursor:pointer}
+@media(max-width:900px){.menu-btn{display:grid;place-items:center}.nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#fff;padding:8px max(5vw,18px) 18px;box-shadow:0 14px 24px -14px rgba(73,11,26,.3)}.nav ul.aberto{display:flex}.nav ul a{display:block;padding:12px 0}}
+
+.hero{background:radial-gradient(120% 90% at 85% 10%,var(--ceu) 0%,var(--nevoa) 55%,#d6e7f0 100%);color:var(--vinho);padding-top:clamp(48px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-family:Komrile,Montserrat,serif;font-weight:400;font-size:clamp(46px,6.6vw,84px);letter-spacing:0;line-height:1.02;margin-bottom:.35em}
+.hero .lead{color:var(--bordo);max-width:46ch}
+.hero .acoes{margin-top:30px}
+.capa{justify-self:center;width:min(100%,480px)}
+.capa img{width:100%;filter:drop-shadow(0 24px 30px rgba(73,11,26,.22))}
+.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(44px,6vw,80px)}
+.numeros div{background:rgba(255,255,255,.7);border-radius:20px;padding:clamp(14px,2vw,20px) clamp(12px,2vw,22px);border:1px solid rgba(255,255,255,.9)}
+.numeros div{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.numeros b{display:block;font-family:Montserrat,sans-serif;font-weight:600;font-size:clamp(18px,3vw,36px);line-height:1.15;color:var(--vinho)}
+.numeros span{display:block;margin-top:4px;font-size:clamp(12px,1.4vw,15px);line-height:1.35;color:var(--bordo)}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.capa{width:min(78%,320px)}}
+@media(max-width:560px){.numeros{gap:8px}.numeros div{padding:12px 10px;border-radius:16px}.numeros b{font-size:18px}.numeros span{font-size:12px;line-height:1.3}}
+
+.marcas{background:#fff;padding:26px 0 30px;border-bottom:1px solid var(--gelo)}
+.marcas h2{font:600 14px Montserrat,sans-serif;letter-spacing:0;text-align:center;color:var(--bordo);margin:0;padding:0 18px}
+.esteira{overflow:hidden;margin-top:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.trilho{display:flex;align-items:center;gap:56px;width:max-content;animation:passa 45s linear infinite}
+.esteira:hover .trilho{animation-play-state:paused}
+@keyframes passa{to{transform:translateX(calc(-50% - 28px))}}
+.trilho figure{margin:0;flex:none;position:relative;height:64px;width:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#fff}
+.trilho figure.leg img{max-height:46px}
+.trilho figcaption{font:500 11px/1.1 Montserrat,sans-serif;color:#01438d;white-space:nowrap}
+.lg{position:relative;display:inline-flex}
+.flag{position:absolute;top:-4px;right:-12px;width:20px;height:13px;border-radius:2px;box-shadow:0 0 0 1.5px #fff,0 1px 3px rgba(0,0,0,.25)}
+.trilho img{max-height:64px;max-width:140px;width:auto;height:auto;object-fit:contain;transition:transform .3s}
+.trilho figure:hover img{transform:scale(1.08)}
+
+.quem{background:var(--vinho);color:#fff}
+.quem .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center}
+.quem .eyebrow{color:var(--manteiga)}
+.quem h2{color:#fff}
+.quem p{font-size:clamp(18px,1.7vw,22px);color:#f6e7ea}
+.quem p strong{color:var(--manteiga)}
+.palavra{font-weight:800;font-size:clamp(70px,10vw,140px);line-height:.9;color:var(--nevoa)}
+.palavra small{display:block;font-size:18px;font-weight:300;color:#f6e7ea;margin-top:14px;line-height:1.4}
+@media(max-width:800px){.quem .wrap{grid-template-columns:1fr}}
+
+.viva{background:linear-gradient(180deg,var(--bordo),var(--vinho));color:#fff}
+.viva .topo-sec{text-align:center;max-width:760px;margin:0 auto}
+.viva .eyebrow{color:var(--manteiga)}
+.viva .lead{color:#f6e7ea;margin:0 auto}
+.etapas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:48px}
+.etapa{background:var(--nevoa);color:var(--vinho);border-radius:var(--r);padding:26px 24px 28px;transition:transform .35s,background .35s,box-shadow .35s,opacity .7s}
+.etapa:hover,.etapa:focus-visible{transform:translateY(-8px);background:#fff;box-shadow:0 24px 40px -24px rgba(0,0,0,.6)}
+.etapa .tag{display:inline-block;font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;background:var(--vinho);color:var(--manteiga);border-radius:999px;padding:4px 12px}
+.etapa b{display:block;font-size:clamp(70px,7vw,96px);line-height:1;margin:14px 0 6px}
+.etapa h3{font-size:20px;margin-bottom:10px}
+.etapa p{margin:0;font-size:16px;color:var(--bordo)}
+@media(max-width:960px){.etapas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.etapas{grid-template-columns:1fr}}
+
+.solucoes{background:#fff}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.cab h2{color:var(--vinho);margin:0}
+.cab>p{margin:0;color:var(--bordo);max-width:40ch}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.card{border-radius:var(--r);padding:26px 24px 28px;background:var(--gelo);color:var(--vinho);transition:transform .35s,box-shadow .35s,opacity .7s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -24px rgba(73,11,26,.45)}
+.card.v{background:var(--vinho);color:#fff}
+.card.a{background:var(--nevoa)}
+.card .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;margin-bottom:18px}
+.card.v .ic{background:rgba(255,255,255,.12)}
+.card .ic svg,.linha .marco svg{width:22px;height:22px;stroke:var(--vinho);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card.v .ic svg{stroke:var(--manteiga)}
+.card h3{margin-bottom:10px}
+.card p{margin:0;font-size:16px;opacity:.92}
+@media(max-width:1000px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grade{grid-template-columns:1fr}}
+
+.processo{background:var(--gelo);color:var(--vinho)}
+.linha{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative}
+.linha::before{content:"";position:absolute;top:27px;left:28px;right:28px;height:3px;background:linear-gradient(90deg,var(--vinho),var(--ceu));border-radius:3px}
+.linha li{position:relative}
+.linha .marco{width:56px;height:56px;border-radius:50%;background:#fff;border:3px solid var(--vinho);display:grid;place-items:center;position:relative;z-index:1;margin-bottom:18px}
+.linha li:first-child .marco{background:var(--manteiga)}
+.linha h3{margin-bottom:8px}
+.linha p{margin:0;font-size:16px;color:var(--bordo)}
+@media(max-width:860px){.linha{grid-template-columns:1fr;gap:28px}.linha::before{top:28px;bottom:28px;left:26px;right:auto;width:3px;height:auto;background:linear-gradient(180deg,var(--vinho),var(--ceu))}.linha li{padding-left:80px;min-height:56px}.linha .marco{position:absolute;left:0;top:0}}
+
+.paraquem{background:#fff}
+.paraquem h2{color:var(--vinho);text-align:center}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
+.lista{border-radius:var(--r);padding:clamp(24px,3vw,36px)}
+.lista.sim{background:var(--nevoa);color:var(--vinho)}
+.lista.nao{background:var(--vinho);color:#fff}
+.lista h3{font-size:24px;margin-bottom:18px}
+.lista ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.lista li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;font-size:17px}
+.lista li svg{width:30px;height:30px}
+@media(max-width:760px){.duas{grid-template-columns:1fr}}
+
+.cases{background:var(--vinho);color:#fff}
+.cases .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cases .eyebrow{color:var(--manteiga)}
+.cases p{color:#f6e7ea}
+.video{position:relative;display:grid;place-items:center;aspect-ratio:16/10;border-radius:var(--r);text-decoration:none;color:var(--vinho);background:radial-gradient(80% 80% at 30% 20%,#fff 0%,var(--nevoa) 60%,var(--ceu) 100%);overflow:hidden;transition:transform .35s,opacity .7s}
+.video:hover{transform:scale(1.02)}
+.video .play{width:96px;height:96px;border-radius:50%;background:var(--vinho);display:grid;place-items:center;animation:pulsa 2.4s infinite}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(73,11,26,.45)}70%{box-shadow:0 0 0 22px rgba(73,11,26,0)}100%{box-shadow:0 0 0 0 rgba(73,11,26,0)}}
+.video .rotulo{position:absolute;left:22px;bottom:20px;right:22px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.video .rotulo strong{font-size:26px;display:block;line-height:1.1}
+.video .rotulo span{font-size:15px}
+.video .pill{background:var(--manteiga);border-radius:999px;padding:6px 14px;font:700 13px Montserrat,sans-serif}
+@media(max-width:800px){.cases .wrap{grid-template-columns:1fr}}
+
+.sobre{background:var(--nevoa);color:var(--vinho)}
+.sobre .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.retrato{aspect-ratio:4/5;border-radius:240px 240px var(--r) var(--r);background:#fff;position:relative;box-shadow:0 30px 60px -30px rgba(73,11,26,.45)}
+.retrato img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.retrato::after{content:"";position:absolute;width:56px;height:56px;border-radius:50%;background:var(--manteiga);border:3px solid var(--vinho);right:-10px;top:18%}
+@media(max-width:800px){.sobre .wrap{grid-template-columns:1fr}.retrato{max-width:320px}}
+
+.faq{background:#fff}
+.faq .wrap{max-width:860px}
+.faq h2{color:var(--vinho)}
+details{border-radius:18px;background:var(--gelo);margin-bottom:12px;transition:background .3s}
+details[open]{background:var(--nevoa)}
+summary{cursor:pointer;list-style:none;padding:20px 64px 20px 24px;font-weight:800;font-size:19px;color:var(--vinho);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:22px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--vinho) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23FFF0B5' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .3s}
+details[open] summary::after{transform:rotate(180deg)}
+details p{margin:0;padding:0 24px 22px;color:var(--bordo)}
+
+.contato{background:linear-gradient(160deg,var(--vinho),var(--bordo));color:#fff}
+.contato .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.contato h2{font-size:clamp(40px,5.4vw,64px);color:#fff}
+.contato p{color:#f6e7ea}
+.canais{display:grid;gap:12px;margin-top:28px;font-size:16px}
+.canais div{display:flex;gap:12px;align-items:center}
+.canais svg{width:22px;height:22px;flex:none;stroke:var(--manteiga);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+form{display:grid;gap:14px;background:#fff;color:var(--vinho);padding:clamp(22px,3vw,34px);border-radius:var(--r)}
+.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){.par{grid-template-columns:1fr}}
+label{font-size:14px;font-weight:800;display:grid;gap:6px}
+input,select,textarea{font:300 16px Gilroy,Montserrat,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--nevoa);background:var(--gelo);color:var(--ink);min-height:48px;width:100%;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--vinho)}
+textarea{min-height:110px;resize:vertical}
+#fAviso{margin:0;font-size:15px}
+#fAviso a{font-weight:800;color:var(--vinho)}
+@media(max-width:800px){.contato .wrap{grid-template-columns:1fr}}
+
+footer{background:#fff;color:var(--vinho);padding:30px max(5vw,18px);font-size:14px;border-top:1px solid var(--gelo)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer img{height:36px;width:auto}
+
+.zap{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--vinho);display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(73,11,26,.6);transition:transform .25s}
+.zap:hover{transform:scale(1.08)}
+.zap svg{width:28px;height:28px;fill:#fff}
+</style>
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <nav class="nav" aria-label="Principal">
+    <a href="#inicio" class="logo"><img src="assets/logo-vinho.png" alt="Tasse Studio"></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <ul id="menu">
+      <li><a href="#quem-somos">Quem somos</a></li>
+      <li><a href="#metodologia">Método VIVA</a></li>
+      <li><a href="#solucoes">Soluções</a></li>
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#cases">Cases</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div class="rv">
+      <h1>Marcas não nascem de ideias. Nascem de histórias.</h1>
+      <p class="lead">Com propósito e estratégia, fazemos a sua marca se posicionar e crescer ainda mais através do digital.</p>
+      <div class="acoes"><a class="btn" href="#contato">Vamos tomar um café?</a></div>
+    </div>
+    <div class="capa rv"><img src="assets/selo.png" alt="Selo da Tasse: mulher relaxando dentro de uma xícara com o celular na mão"></div>
+  </div>
+  <div class="wrap">
+    <div class="numeros rv">
+      <div><b>5 anos</b><span>de experiência em social media</span></div>
+      <div><b>+100</b><span>marcas atendidas</span></div>
+      <div><b>3 países</b><span>Brasil, Estados Unidos e Portugal</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="marcas" aria-labelledby="tMarcas">
+  <h2 id="tMarcas">Marcas que já trabalhamos</h2>
+  <div class="esteira"><div class="trilho" id="trilho"></div></div>
+</section>
+
+<section class="band quem" id="quem-somos">
+  <div class="wrap">
+    <div class="palavra rv" aria-hidden="true">tasse<small>xícara, em francês</small></div>
+    <div class="rv">
+      <p class="eyebrow">Prazer, Tasse</p>
+      <h2>Quem somos</h2>
+      <p><strong>Tasse quer dizer xícara em francês.</strong> Como um bom café, nossa missão é preparar marcas com estética, estratégia e afeto, para que se destaquem, sejam apreciadas e lembradas depois.</p>
+      <p>Somos uma agência boutique especializada em negócios para empresas e marcas pessoais que querem crescer ainda mais através das mídias digitais.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band viva" id="metodologia">
+  <div class="wrap">
+    <div class="topo-sec rv">
+      <p class="eyebrow">Método VIVA™</p>
+      <h2>Empresa cheia não é sorte nem post viral.</h2>
+      <p class="lead">É um sistema de 4 etapas, na ordem certa.</p>
+    </div>
+    <div class="etapas" id="etapas"></div>
+  </div>
+</section>
+
+<section class="band solucoes" id="solucoes">
+  <div class="wrap">
+    <div class="cab rv">
+      <div><p class="eyebrow">Nossas soluções</p><h2>O que a gente faz pela sua marca</h2></div>
+      <p>Cada solução é montada sob medida, a partir do momento da sua empresa.</p>
+    </div>
+    <div class="grade" id="grade"></div>
+  </div>
+</section>
+
+<section class="band processo" id="como-funciona">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Como funciona</p>
+      <h2>Tudo começa com um café virtual</h2>
+      <p class="lead">Antes de qualquer proposta, a gente conversa. Pega o seu café, que a gente pega o nosso.</p>
+    </div>
+    <ol class="linha" id="linha"></ol>
+  </div>
+</section>
+
+<section class="band paraquem" id="para-quem">
+  <div class="wrap">
+    <h2 class="rv">A Tasse é para você?</h2>
+    <div class="duas">
+      <div class="lista sim rv"><h3>É para você que</h3><ul id="sim"></ul></div>
+      <div class="lista nao rv"><h3>Não é para você que</h3><ul id="nao"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cases" id="cases">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Cases</p>
+      <h2>Quem conta melhor são os nossos clientes</h2>
+      <p>Assista ao feedback de quem já passou pelo método VIVA.</p>
+    </div>
+    <a class="video rv" href="https://drive.google.com/file/d/1tXYIMVSdhj2eOn5TIQFgXYd6SBZhh8oF/view" target="_blank" rel="noopener" aria-label="Assistir ao feedback da Bella Pizza">
+      <span class="play"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#FFF0B5"/></svg></span>
+      <span class="rotulo"><span><strong>Bella Pizza</strong><span>Feedback do cliente</span></span><span class="pill">Assistir</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="band sobre" id="sobre">
+  <div class="wrap">
+    <div class="retrato rv"><img src="assets/isabel.jpg" alt="Maria Isabel, fundadora e estrategista-chefe da Tasse" loading="lazy"></div>
+    <div class="rv">
+      <p class="eyebrow">Fundadora e estrategista-chefe</p>
+      <h2>Quem vai tomar esse café com você</h2>
+      <p>Com 6 anos de experiência em marketing digital e formação em andamento em Publicidade e Propaganda, sou <strong>Maria Isabel</strong>, fundadora e estrategista-chefe da Tasse.</p>
+      <p>Iniciei minha trajetória como social media em agências, onde conheci de perto os bastidores do mercado, compreendi o que realmente gera resultados e identifiquei oportunidades para fazer diferente e melhor.</p>
+      <p>Com uma bagagem que inclui mais de 4 lançamentos digitais, fundei a Tasse e desenvolvi o Método VIVA™ com o propósito de transformar o posicionamento de empresas locais e marcas pessoais por meio de conteúdo estratégico, intencional e alinhado à essência de cada marca.</p>
+      <p><a href="https://www.instagram.com/tasse.studio/">@tasse.studio no Instagram</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" id="perguntas">
+  <div class="wrap">
+    <p class="eyebrow rv">Perguntas frequentes</p>
+    <h2 class="rv">Antes do café</h2>
+    <div id="faq" class="rv"></div>
+  </div>
+</section>
+
+<section class="band contato" id="contato">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Vamos tomar um café?</h2>
+      <p>Conta pra gente sobre o seu negócio. O primeiro café é virtual, leve e sem compromisso.</p>
+      <div class="canais">
+        <div><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg><a id="zapTxt" target="_blank" rel="noopener"></a></div>
+        <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span id="mailTxt"></span></div>
+        <div><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg><a href="https://www.instagram.com/tasse.studio/" target="_blank" rel="noopener">@tasse.studio</a></div>
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Segunda a sexta, das 8h às 19h. Sábado, das 8h às 12h.</span></div>
+      </div>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <div class="par">
+        <label>Seu nome<input id="fNome" autocomplete="name" required></label>
+        <label>Nome do negócio<input id="fNeg" required></label>
+      </div>
+      <div class="par">
+        <label>Instagram do negócio<input id="fInsta" placeholder="@seunegocio"></label>
+        <label>Segmento<select id="fSeg"></select></label>
+      </div>
+      <div class="par">
+        <label>Faturamento mensal<select id="fFat"></select></label>
+        <label>Interesse<select id="fServ"></select></label>
+      </div>
+      <label>Conta um pouco da sua história<textarea id="fMsg"></textarea></label>
+      <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+      <p id="fAviso" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-vinho.png" alt="Tasse Studio">
+    <span>Tasse Studio · criativa &amp; estratégica · do Rio de Janeiro para o mundo</span>
+  </div>
+</footer>
+
+<a class="zap" id="zapFlut" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg></a>
+
+<script>
+{
+  const WHATS = '5521979912190';
+  const WHATS_TXT = '(21) 97991-2190';
+  const EMAIL = 'tassemarketing@gmail.com';
+  const MSG_PADRAO = 'Oi, Tasse! Vim pelo site e quero marcar um café virtual com vocês.';
+
+  const ic = {
+    alvo:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+    cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    roteiro:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+    cam:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',
+    graf:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    pincel:'<path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/>',
+    foguete:'<path d="M5 15c-1 2-1 4-1 4s2 0 4-1M9 15l-3-3c1-4 5-9 12-9 0 7-5 11-9 12z"/><circle cx="15" cy="9" r="1.6"/>',
+    bussola:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    xicara:'<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/>',
+    doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
+    lupa:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    seta:'<path d="M4 17l6-6 4 4 6-7"/><path d="M14 8h6v6"/>'
+  };
+  const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
+
+  const marcas = [
+    {n:'Meatz', f:'meatz'},{n:'Adocica Confeitaria', f:'adocica'},{n:'Romeo & Juliet Brazilian Cafe', f:'romeo-juliet', p:'US'},
+    {n:'Rios Steakhouse', f:'rios', p:'US'},{n:'Redeluxe', f:'redeluxe', p:'US'},{n:'Kamylla Kayla', f:'kamylla-kayla', p:'PT'},
+    {n:'CardioVida', f:'cardiovida'},{n:'Hospital 9 de Julho de RO', f:'hospital-9-julho', c:'Hospital 9 de Julho'},{n:'EXM Medicina & Segurança', f:'exm'},
+    {n:'Rufina Borba', f:'rufina-borba'},{n:'House', f:'house'}
+  ];
+  const etapas = [
+    {l:'V', t:'Verdade', d:'Posicionamento da marca, construção da identidade verbal e do cliente ideal.'},
+    {l:'I', t:'Intenção', d:'Mapeamento das necessidades da marca, construção do plano de ação e definição dos objetivos de comunicação.'},
+    {l:'V', t:'Visualização e materialização', d:'As "mãos que criam" entram em ação. A estratégia ganha forma visual na criação de identidade visual, artes e vídeos.'},
+    {l:'A', t:'Alcance', d:'Estratégia de divulgação, impulsionamento estratégico e análise de métricas e resultados.'}
+  ];
+  const solucoes = [
+    {i:'alvo', t:'Posicionamento e branding', d:'Propósito, narrativa, persona e tom de voz viram uma comunicação coerente com quem você é e com o lugar que a sua marca quer ocupar.', s:'v'},
+    {i:'cal', t:'Planejamento estratégico', d:'Análise do perfil, do mercado e do público, e um plano mensal de conteúdo que traduz o seu posicionamento em presença constante.'},
+    {i:'roteiro', t:'Conteúdo e roteiros', d:'Pautas, roteiros e direcionamento de stories pensados na personalidade da sua marca, para você gravar com segurança.', s:'a'},
+    {i:'cam', t:'Captação e audiovisual', d:'Captação mobile ou com filmmaker parceiro e edição de vídeos, sempre com o roteiro e a direção da Tasse.'},
+    {i:'pincel', t:'Design e identidade visual', d:'Identidade visual, design das publicações, materiais de campanha, sites e landing pages com a cara da sua marca.', s:'a'},
+    {i:'graf', t:'Gestão de perfil e resultados', d:'Programação das publicações, interação com a comunidade e reunião mensal de leitura das métricas.', s:'v'},
+  ];
+  const passos = [
+    {i:'xicara', t:'Café virtual', d:'Uma conversa de diagnóstico para entender o momento atual da sua empresa e o que ela precisa.'},
+    {i:'doc', t:'Proposta personalizada', d:'Com o diagnóstico em mãos, estruturamos e apresentamos uma proposta feita para as suas necessidades.'},
+    {i:'lupa', t:'Imersão', d:'No primeiro mês, mergulhamos no seu negócio: perfil, mercado, público e objetivos.'},
+    {i:'seta', t:'Crescimento', d:'O método VIVA em ação, com acompanhamento e reunião mensal de resultados.'}
+  ];
+  const sim = [
+    'Tem uma empresa ou presta serviços e quer que o digital mostre o que o seu negócio já é.',
+    'Quer levar para o digital a expertise e a autoridade que já tem no presencial.',
+    'Quer uma comunicação clara e entende que marca é construção de longo prazo.',
+    'Quer fortalecer o seu posicionamento com propósito e estratégia.',
+    'Valoriza estética e quer uma marca reconhecida, não só vista.',
+    'Busca uma parceria próxima, com um time que conhece a sua história.'
+  ];
+  const nao = [
+    'Procura só alguém para postar.',
+    'Quer uma receita pronta para crescer nas redes.',
+    'Quer começar anunciando, antes de ter uma estratégia.',
+    'Não tem tempo para participar do processo e produzir conteúdo com a gente.',
+    'Espera que o marketing resolva sozinho questões de posicionamento ou de vendas.'
+  ];
+  const faq = [
+    {q:'Vocês atendem só no Rio de Janeiro e em Niterói?', a:'Não. Nossa base é o Rio de Janeiro, mas atendemos clientes do mundo inteiro. Estratégia, reuniões e gestão acontecem online, e a captação de conteúdo é combinada conforme a sua cidade.'},
+    {q:'Vocês fazem tráfego pago?', a:'Não diretamente. Nosso território é posicionamento e conteúdo. Quando o seu momento pede anúncios, indicamos e coordenamos um gestor de tráfego parceiro, de preferência depois que o perfil já está organizado. Anúncio sem posicionamento costuma amplificar uma comunicação que ainda não diferencia ninguém.'},
+    {q:'Preciso gravar vídeos e aparecer?', a:'A gente roteiriza e direciona cada captação para que gravar fique leve. No café virtual, conversamos sobre o quanto você quer aparecer.'},
+    {q:'Em quanto tempo vejo resultado?', a:'Construir marca leva tempo. No primeiro mês fazemos a imersão e o planejamento; a partir daí, os resultados são acompanhados em reunião mensal.'},
+    {q:'Quanto custa?', a:'Cada proposta é montada sob medida, depois do café virtual de diagnóstico.'}
+  ];
+  const segmentos = ['Alimentação','Saúde','Entretenimento','Beleza e bem-estar','Marca pessoal','Outro'];
+  const faixas = ['Prefiro não dizer','Até R$ 30 mil','R$ 30 a 50 mil','R$ 50 a 100 mil','Acima de R$ 100 mil'];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const $ = id => document.getElementById(id);
+  const opts = a => a.map(v => `<option>${esc(v)}</option>`).join('');
+  const CHECK = '<svg viewBox="0 0 30 30" aria-label="Sim"><circle cx="15" cy="15" r="15" fill="#490B1A"/><path d="M9 15.5l4 4 8-9" fill="none" stroke="#FFF0B5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const XIS = '<svg viewBox="0 0 30 30" aria-label="Não"><circle cx="15" cy="15" r="15" fill="#C3DBE7"/><path d="M10.5 10.5l9 9M19.5 10.5l-9 9" stroke="#490B1A" stroke-width="2.6" stroke-linecap="round"/></svg>';
+
+  const US = '<svg viewBox="0 0 38 20" class="flag" role="img" aria-label="Estados Unidos"><rect width="38" height="20" fill="#fff"/><g fill="#b22234">'+[0,2,4,6,8,10,12].map(i=>`<rect y="${i*20/13}" width="38" height="${20/13}"/>`).join('')+'</g><rect width="16" height="10.8" fill="#3c3b6e"/></svg>';
+  const PT = '<svg viewBox="0 0 30 20" class="flag" role="img" aria-label="Portugal"><rect width="30" height="20" fill="#da291c"/><rect width="12" height="20" fill="#046a38"/><circle cx="12" cy="10" r="3.6" fill="#ffe900"/><circle cx="12" cy="10" r="2.2" fill="#da291c"/></svg>';
+  const flags = {US, PT};
+  const logos = vis => marcas.map(m => `<figure${m.c ? ' class="leg"' : ''}><span class="lg"><img src="assets/marcas/${m.f}.png" alt="${vis ? esc(m.n) : ''}">${m.p ? flags[m.p] : ''}</span>${m.c ? `<figcaption>${esc(m.c)}</figcaption>` : ''}</figure>`).join('');
+  $('trilho').innerHTML = logos(true) + `<div style="display:contents" aria-hidden="true">${logos(false)}</div>`;
+  $('etapas').innerHTML = etapas.map((e, i) => `<article class="etapa rv" tabindex="0" style="transition-delay:${i * 90}ms"><span class="tag">Etapa ${i + 1}</span><b>${e.l}</b><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p></article>`).join('');
+  $('grade').innerHTML = solucoes.map((s, i) => `<article class="card rv ${s.s || ''}" style="transition-delay:${(i % 3) * 80}ms"><span class="ic">${svg(s.i)}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></article>`).join('');
+  $('linha').innerHTML = passos.map((p, i) => `<li class="rv" style="transition-delay:${i * 100}ms"><span class="marco">${svg(p.i)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></li>`).join('');
+  $('sim').innerHTML = sim.map(t => `<li>${CHECK}<span>${esc(t)}</span></li>`).join('');
+  $('nao').innerHTML = nao.map(t => `<li>${XIS}<span>${esc(t)}</span></li>`).join('');
+  $('faq').innerHTML = faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+  $('fSeg').innerHTML = opts(segmentos);
+  $('fFat').innerHTML = opts(faixas);
+  $('fServ').innerHTML = opts(['Ainda não sei, quero conversar', ...solucoes.map(s => s.t)]);
+
+  const wa = t => `https://wa.me/${WHATS}?text=${encodeURIComponent(t)}`;
+  $('zapTxt').href = wa(MSG_PADRAO); $('zapTxt').textContent = WHATS_TXT;
+  $('zapFlut').href = wa(MSG_PADRAO);
+  $('mailTxt').textContent = EMAIL;
+
+  const btn = $('menuBtn'), menu = $('menu');
+  btn.addEventListener('click', () => { const a = menu.classList.toggle('aberto'); btn.setAttribute('aria-expanded', a); });
+  menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('aberto'); btn.setAttribute('aria-expanded', 'false'); } });
+
+  const topo = $('topo');
+  const onScroll = () => topo.classList.toggle('sombra', window.scrollY > 10);
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  const els = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+    els.forEach(el => io.observe(el));
+  } else els.forEach(el => el.classList.add('in'));
+
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => $(id).value.trim();
+    const aviso = $('fAviso');
+    if (!v('fNome') || !v('fNeg')) { aviso.textContent = 'Preencha seu nome e o nome do negócio.'; return; }
+    const txt = `Oi, Tasse! Sou ${v('fNome')}, do ${v('fNeg')}${v('fInsta') ? ' (' + v('fInsta') + ')' : ''}.\n` +
+      `Segmento: ${v('fSeg')}. Faturamento: ${v('fFat')}.\nInteresse: ${v('fServ')}.\n${v('fMsg')}`;
+    const a = document.createElement('a');
+    a.href = wa(txt); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Abrir a conversa no WhatsApp';
+    aviso.textContent = 'Mensagem pronta. ';
+    aviso.append(a);
+  });
+}
+</script>
+</body>
+</html>
